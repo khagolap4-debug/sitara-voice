@@ -7,12 +7,10 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
-# ভয়েস অপশন: "bn-IN-TanishaaNeural" (ভারতীয় বাংলা) অথবা "bn-BD-NabanitaNeural" (বাংলাদেশি বাংলা)
 VOICE = "bn-IN-TanishaaNeural"
 
 
 async def make_audio(text):
-    # rate="-5%" দিয়ে কথা একটু ধীরে ও স্মুথ করা হয়েছে, pitch="+2Hz" দিয়ে একটু মিষ্টি করা হয়েছে
     communicate = edge_tts.Communicate(
         text,
         VOICE,
